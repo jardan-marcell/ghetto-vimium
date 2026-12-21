@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghetto Vimium — Keybinds &amp; Settings</title>
+  <link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-title">
+        <img src="../icons/icon.svg" alt="" width="36" height="36" class="logo">
+        <div>
+          <h1>Ghetto Vimium</h1>
+          <p class="subtitle">Local-only Vim shortcuts for Firefox. Changes save and apply immediately to open tabs.</p>
+        </div>
+      </div>
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+    </header>
+
+    <section id="conflicts-banner" class="conflicts-banner" role="alert" hidden>
+      <h2>Shortcut conflicts detected</h2>
+      <ul id="conflicts-list"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Keybindings</h2>
+          <p class="hint">Click any binding to record a single key, Shift/Ctrl/Alt combo, or sequence up to 4 keys (e.g. <code>gg</code>, <code>af</code>). <code>Escape</code> cancels recording.</p>
+        </div>
+        <button type="button" id="reset-all-btn" class="btn btn-secondary">Reset all to defaults</button>
+      </div>
+      <div id="keybinds-container"></div>
+    </section>
+
+    <section class="card">
+      <h2>Scrolling</h2>
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="scroll-step-number">Scroll step size (px)</label>
+          <p class="hint">Distance scrolled per <code>j</code> / <code>k</code> / <code>h</code> / <code>l</code> press (20–400 px).</p>
+        </div>
+        <div class="range-group">
+          <input type="range" id="scroll-step-range" min="20" max="400" step="10" aria-label="Scroll step size slider">
+          <input type="number" id="scroll-step-number" min="20" max="400" step="1" class="number-input">
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="smooth-scroll-toggle">Smooth scrolling</label>
+          <p class="hint">Animate scrolls instead of jumping instantly. Off by default for snappy movement.</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="smooth-scroll-toggle">
+          <span>Enable smooth scrolling</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Import &amp; Export Settings</h2>
+      <p class="hint">Settings stay strictly in local browser storage (no cloud sync). Export or import a local JSON backup (max 32 KB).</p>
+      <div class="actions-row">
+        <button type="button" id="export-btn" class="btn btn-secondary">Export JSON</button>
+        <button type="button" id="import-btn" class="btn btn-secondary">Import JSON</button>
+        <input type="file" id="import-file-input" accept=".json,application/json" hidden>
+      </div>
+      <div id="import-error" class="error-box" role="alert" hidden></div>
+    </section>
+  </main>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/keybinds.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

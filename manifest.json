@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Ghetto Vimium",
+  "version": "1.0.0",
+  "description": "Lightweight, privacy-first Vim-style keyboard navigation for Firefox.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ghetto-vimium@jardan-marcell.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "sessions"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "shared/defaults.js",
+        "shared/keybinds.js",
+        "shared/settings.js",
+        "content/ui.js",
+        "content/scroll.js",
+        "content/hints.js",
+        "content/search.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "scripts": [
+      "shared/defaults.js",
+      "shared/keybinds.js",
+      "shared/settings.js",
+      "background/background.js"
+    ]
+  },
+  "action": {
+    "default_title": "Ghetto Vimium — Keybinds & Settings",
+    "default_icon": "icons/icon.svg"
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none';"
+  }
+}
